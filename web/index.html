@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative Pipeline Runner</title>
+    <style>
+      :root {
+        --bg: #f3efe6;
+        --card: #fffaf1;
+        --ink: #1d1a16;
+        --accent: #0f766e;
+        --muted: #6b7280;
+        --border: #d9ccb6;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 20% 10%, #f8e4ba 0%, transparent 35%),
+          radial-gradient(circle at 85% 25%, #d5f5ea 0%, transparent 30%),
+          var(--bg);
+        min-height: 100vh;
+      }
+
+      .wrap {
+        max-width: 920px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.25rem;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.07);
+      }
+
+      h1 {
+        margin-top: 0;
+        font-size: 1.55rem;
+      }
+
+      .stack {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 0.9rem;
+      }
+
+      label {
+        display: block;
+        font-size: 0.9rem;
+        margin-bottom: 0.3rem;
+        color: var(--muted);
+      }
+
+      input[type="text"],
+      input[type="number"],
+      input[type="file"],
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.55rem 0.65rem;
+        background: #fff;
+      }
+
+      textarea {
+        min-height: 180px;
+        font-family: "SF Mono", Menlo, monospace;
+        resize: vertical;
+      }
+
+      details {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+        padding: 0.65rem 0.75rem;
+      }
+
+      details > summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .actions {
+        margin-top: 1rem;
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      button {
+        border: none;
+        border-radius: 10px;
+        background: var(--accent);
+        color: white;
+        padding: 0.65rem 1rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      .status {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      pre {
+        margin-top: 1rem;
+        background: #111827;
+        color: #d1fae5;
+        border-radius: 12px;
+        padding: 0.9rem;
+        overflow: auto;
+        min-height: 140px;
+      }
+
+      @media (max-width: 640px) {
+        .wrap {
+          margin: 1rem auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <h1>Creative Automation Runner</h1>
+
+        <div class="stack">
+          <div>
+            <label for="briefText">Brief YAML</label>
+            <textarea id="briefText">campaign_id: spring_launch_2026
+region: US
+audience: "Gen Z commuters"
+message: "Move smarter every day"
+products:
+  - sku: shoe_runner_x
+    name: Runner X
+  - sku: backpack_airlite
+    name: AirLite Backpack
+ratios: ["1:1", "9:16", "16:9"]</textarea>
+          </div>
+
+          <div class="grid">
+            <div>
+              <label for="uploadSku">Product SKU for upload</label>
+              <input id="uploadSku" type="text" value="shoe_runner_x" />
+            </div>
+            <div>
+              <label for="assetFiles">Upload asset files</label>
+              <input id="assetFiles" type="file" multiple accept="image/png,image/jpeg,image/webp" />
+            </div>
+            <div class="actions" style="margin-top: 1.45rem">
+              <button id="uploadBtn" type="button">Upload Assets</button>
+              <span class="status" id="uploadStatus">No upload yet.</span>
+            </div>
+          </div>
+
+          <details>
+            <summary>Parameters</summary>
+            <div class="grid" style="margin-top: 0.75rem">
+              <div>
+                <label for="assets">Assets folder (path)</label>
+                <input id="assets" type="text" value="inputs/assets" />
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label for="configText">Config YAML</label>
+                <textarea id="configText">prohibited_words:
+  - guaranteed cure
+  - free money
+
+allowed_aspect_ratios:
+  - auto
+  - "21:9"
+  - "16:9"
+  - "3:2"
+  - "4:3"
+  - "5:4"
+  - "1:1"
+  - "4:5"
+  - "3:4"
+  - "2:3"
+  - "9:16"
+  - "4:1"
+  - "1:4"
+  - "8:1"
+  - "1:8"
+
+default_ratios:
+  - "1:1"
+  - "9:16"
+  - "16:9"
+
+ratio_dimensions:
+  "1:1": [1024, 1024]
+  "9:16": [1024, 1792]
+  "16:9": [1792, 1024]
+
+fal:
+  model: fal-ai/nano-banana-2
+  timeout: 120
+  retries: 3
+
+legal:
+  model: gpt-4.1-mini
+
+dropbox:
+  assets_root: /inputs/assets
+  output_root: /outputs</textarea>
+              </div>
+              <div>
+                <label for="out">Output folder</label>
+                <input id="out" type="text" value="outputs" />
+              </div>
+              <div>
+                <label for="model">Fal model (optional)</label>
+                <input id="model" type="text" value="" placeholder="fal-ai/nano-banana-2" />
+              </div>
+              <div>
+                <label for="legalModel">Legal model (optional)</label>
+                <input id="legalModel" type="text" value="" placeholder="gpt-4.1-mini" />
+              </div>
+              <div>
+                <label for="falTimeout">Fal timeout (sec)</label>
+                <input id="falTimeout" type="number" value="120" />
+              </div>
+              <div>
+                <label for="falRetries">Fal retries</label>
+                <input id="falRetries" type="number" value="3" />
+              </div>
+              <div>
+                <label><input id="useDropbox" type="checkbox" /> Use Dropbox</label>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="actions">
+          <button id="runBtn" type="button">Run Workflow</button>
+          <span class="status" id="status">Ready.</span>
+        </div>
+
+        <pre id="result">No run yet.</pre>
+      </div>
+    </div>
+
+    <script>
+      const runBtn = document.getElementById("runBtn");
+      const uploadBtn = document.getElementById("uploadBtn");
+      const statusEl = document.getElementById("status");
+      const uploadStatusEl = document.getElementById("uploadStatus");
+      const resultEl = document.getElementById("result");
+
+      const getValue = (id) => document.getElementById(id).value.trim();
+
+      runBtn.addEventListener("click", async () => {
+        runBtn.disabled = true;
+        statusEl.textContent = "Running...";
+        resultEl.textContent = "Starting workflow...";
+
+        const payload = {
+          config_text: getValue("configText"),
+          brief_text: getValue("briefText"),
+          assets: getValue("assets"),
+          out: getValue("out"),
+          model: getValue("model") || null,
+          legal_model: getValue("legalModel") || null,
+          fal_timeout: Number(getValue("falTimeout")) || null,
+          fal_retries: Number(getValue("falRetries")) || null,
+          use_dropbox: document.getElementById("useDropbox").checked,
+        };
+
+        try {
+          const response = await fetch("/api/run", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await response.json();
+          if (!response.ok) {
+            throw new Error(data.detail || "Run failed");
+          }
+
+          statusEl.textContent = "Done.";
+          resultEl.textContent = JSON.stringify(data, null, 2);
+        } catch (error) {
+          statusEl.textContent = "Failed.";
+          resultEl.textContent = String(error);
+        } finally {
+          runBtn.disabled = false;
+        }
+      });
+
+      uploadBtn.addEventListener("click", async () => {
+        uploadBtn.disabled = true;
+        uploadStatusEl.textContent = "Uploading...";
+
+        const filesInput = document.getElementById("assetFiles");
+        const files = filesInput.files;
+        if (!files || files.length === 0) {
+          uploadStatusEl.textContent = "Please choose at least one file.";
+          uploadBtn.disabled = false;
+          return;
+        }
+
+        const form = new FormData();
+        form.append("product_sku", getValue("uploadSku"));
+        form.append("assets_root", getValue("assets"));
+        for (const file of files) {
+          form.append("files", file);
+        }
+
+        try {
+          const response = await fetch("/api/assets/upload", {
+            method: "POST",
+            body: form,
+          });
+          const data = await response.json();
+          if (!response.ok) {
+            throw new Error(data.detail || "Upload failed");
+          }
+          uploadStatusEl.textContent = `Uploaded ${data.saved_count} file(s).`;
+          resultEl.textContent = JSON.stringify(data, null, 2);
+        } catch (error) {
+          uploadStatusEl.textContent = "Upload failed.";
+          resultEl.textContent = String(error);
+        } finally {
+          uploadBtn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

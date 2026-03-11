@@ -1,0 +1,42 @@
+prohibited_words:
+  - guaranteed cure
+  - free money
+
+allowed_aspect_ratios:
+  - auto
+  - "21:9"
+  - "16:9"
+  - "3:2"
+  - "4:3"
+  - "5:4"
+  - "1:1"
+  - "4:5"
+  - "3:4"
+  - "2:3"
+  - "9:16"
+  - "4:1"
+  - "1:4"
+  - "8:1"
+  - "1:8"
+
+default_ratios:
+  - "1:1"
+  - "9:16"
+  - "16:9"
+
+ratio_dimensions:
+  "1:1": [1024, 1024]
+  "9:16": [1024, 1792]
+  "16:9": [1792, 1024]
+
+fal:
+  model: fal-ai/nano-banana-2
+  timeout: 120
+  retries: 3
+
+legal:
+  model: gpt-4.1-mini
+
+dropbox:
+  assets_root: /inputs/assets
+  output_root: /outputs

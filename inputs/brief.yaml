@@ -1,0 +1,10 @@
+campaign_id: spring_launch_2026
+region: US
+audience: "Gen Z commuters"
+message: "Move smarter every day"
+products:
+  - sku: shoe_runner_x
+    name: Runner X
+  - sku: backpack_airlite
+    name: AirLite Backpack
+ratios: ["1:1", "9:16", "16:9"]
